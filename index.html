@@ -3,98 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Literosfera</title>
+    <meta name="description" content="Literosfera - Plataforma de Leitura Literária e Discussão de Livros">
+    <meta name="author" content="Profº Sérgio Araújo - Escola Januário E. de Lima">
+    <title>Literosfera | Plataforma de Leitura Literária</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%233b82f6'><path d='M11.54 22.351A.75.75 0 0 1 12 22.75c.196 0 .392-.09.54-.249l9.004-8.004c.594-.527.961-1.29.961-2.101V9.75a.75.75 0 0 0-.75-.75h-4.5a.75.75 0 0 0-.75.75v3.629l-6.003-5.336A.75.75 0 0 0 9 7.75v-3a.75.75 0 0 0-.75-.75H4.5A.75.75 0 0 0 3.75 4.75v8.25c0 .81.367 1.574.961 2.101l9.004 8.004ZM18.75 9H16.5V6.75h2.25V9Z'/></svg>">
+    
+    <!-- Tailwind CSS (CDN para desenvolvimento) -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #dae2ed;
-            color: #333;
-        }
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 1.5rem;
-        }
-        .card {
-            background-color: #fff;
-            border-radius: 0.75rem;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            padding: 1.5rem;
-        }
-        .btn {
-            padding: 0.75rem 1.5rem;
-            border-radius: 0.5rem;
-            font-weight: 600;
-            transition: background-color 0.2s ease-in-out;
-        }
-        .btn-primary {
-            background-color: #3b82f6; /* Blue-500 */
-            color: #fff;
-        }
-        .btn-primary:hover {
-            background-color: #2563eb; /* Blue-600 */
-        }
-        .btn-secondary {
-            background-color: #6b7280; /* Gray-500 */
-            color: #fff;
-        }
-        .btn-secondary:hover {
-            background-color: #4b5563; /* Gray-600 */
-        }
-        .btn-danger {
-            background-color: #ef4444; /* Red-500 */
-            color: #fff;
-        }
-        .btn-danger:hover {
-            background-color: #dc2626; /* Red-600 */
-        }
-        .input-field {
-            border: 1px solid #d1d5db; /* Gray-300 */
-            border-radius: 0.5rem;
-            padding: 0.75rem;
-            width: 100%;
-            box-sizing: border-box;
-        }
-        .modal {
-            display: none; /* Hidden by default */
-            position: fixed; /* Stay in place */
-            z-index: 1000; /* Sit on top */
-            left: 0;
-            top: 0;
-            width: 100%; /* Full width */
-            height: 100%; /* Full height */
-            overflow: auto; /* Enable scroll if needed */
-            background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
-            justify-content: center;
-            align-items: center;
-        }
-        .modal-content {
-            background-color: #ededed;
-            margin: auto;
-            padding: 2.5rem;
-            border-radius: 0.75rem;
-            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
-            width: 90%;
-            max-width: 500px;
-            position: relative;
-        }
-        .close-button {
-            position: absolute;
-            top: 1rem;
-            right: 1rem;
-            font-size: 1.5rem;
-            font-weight: bold;
-            cursor: pointer;
-            color: #6b7280;
-        }
-        .close-button:hover {
-            color: #333;
-        }
-    </style>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Estilos customizados -->
+    <link rel="stylesheet" href="src/css/styles.css">
 </head>
 <body class="min-h-screen flex flex-col">
+    <!-- Header -->
     <header class="bg-blue-900 text-white p-4 shadow-md">
         <div class="container flex justify-between items-center">
             <h1 class="text-2xl font-bold flex items-center">
@@ -105,1126 +31,366 @@
             </h1>
             <div id="user-info" class="flex items-center space-x-4">
                 <span id="current-user-display" class="font-semibold"></span>
-                <button id="logout-btn" class="btn btn-secondary text-sm hidden">Sair</button>
+                <button id="logout-btn" class="btn btn-secondary text-sm hidden">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    </svg>
+                    Sair
+                </button>
             </div>
         </div>
     </header>
 
+    <!-- Main Content -->
     <main class="flex-grow container mt-8">
+        <!-- Login Section -->
         <section id="login-section" class="card mx-auto max-w-md p-6 text-center">
             <h2 class="text-2xl font-bold mb-6">Bem-vindo à Literosfera!</h2>
+            <p class="text-gray-600 mb-6">Entre para participar das discussões literárias</p>
+            
             <div class="mb-4">
-                <label for="username-input" class="block text-left text-gray-700 text-sm font-bold mb-2">Seu Nome:</label>
-                <input type="text" id="username-input" class="input-field" placeholder="Digite seu nome" required>
+                <label for="username-input" class="block text-left text-gray-700 text-sm font-bold mb-2">
+                    Seu Nome:
+                </label>
+                <input 
+                    type="text" 
+                    id="username-input" 
+                    class="input-field" 
+                    placeholder="Digite seu nome completo"
+                    autocomplete="name"
+                    required
+                >
             </div>
+            
             <div class="mb-6">
-                <label for="role-select" class="block text-left text-gray-700 text-sm font-bold mb-2">Você é:</label>
+                <label for="role-select" class="block text-left text-gray-700 text-sm font-bold mb-2">
+                    Você é:
+                </label>
                 <select id="role-select" class="input-field">
                     <option value="student">Aluno(a)</option>
                     <option value="admin">Professor(a) (Admin)</option>
                 </select>
             </div>
+            
             <div id="admin-password-field" class="mb-6 hidden">
-                <label for="admin-password-input" class="block text-left text-gray-700 text-sm font-bold mb-2">Senha do Professor:</label>
-                <input type="password" id="admin-password-input" class="input-field" placeholder="Digite a senha do professor">
+                <label for="admin-password-input" class="block text-left text-gray-700 text-sm font-bold mb-2">
+                    Senha do Professor:
+                </label>
+                <input 
+                    type="password" 
+                    id="admin-password-input" 
+                    class="input-field" 
+                    placeholder="Digite a senha de acesso"
+                    autocomplete="current-password"
+                >
             </div>
-            <button id="login-btn" class="btn btn-primary w-full">Entrar</button>
+            
+            <button id="login-btn" class="btn btn-primary w-full">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+                </svg>
+                Entrar
+            </button>
         </section>
 
+        <!-- App Section (hidden by default) -->
         <section id="app-section" class="hidden">
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Book List Column -->
                 <div class="lg:col-span-2 card p-6">
-                    <h2 class="text-2xl font-bold mb-6">Livros Disponíveis</h2>
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold">Livros Disponíveis</h2>
+                        <button id="add-book-btn" class="btn btn-primary hidden">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                            </svg>
+                            Adicionar Livro
+                        </button>
+                    </div>
                     <div id="book-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        </div>
-                    <button id="add-book-btn" class="btn btn-primary mt-6 hidden">Adicionar Novo Livro</button>
+                        <!-- Books will be rendered here -->
+                    </div>
                 </div>
 
+                <!-- Sidebar Column -->
                 <div class="lg:col-span-1">
+                    <!-- My Participation Card (Students) -->
                     <div id="my-participation-card" class="card p-6 mb-8 hidden">
-                        <h3 class="text-xl font-bold mb-4">Minha Participação</h3>
-                        <p class="text-lg">Você fez <span id="my-comment-count" class="font-bold text-blue-600">0</span> comentários.</p>
-                        <p class="text-sm text-gray-600 mt-2">Sua participação em comentários e debates é importante para sua avaliação!</p>
+                        <h3 class="text-xl font-bold mb-4 flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            Minha Participação
+                        </h3>
+                        <p class="text-lg">
+                            Você fez <span id="my-comment-count" class="font-bold text-blue-600 text-2xl">0</span> comentários.
+                        </p>
+                        <p class="text-sm text-gray-600 mt-2">
+                            Sua participação em comentários e debates é importante para sua avaliação!
+                        </p>
                     </div>
 
+                    <!-- Overall Participation Card (Admins) -->
                     <div id="overall-participation-card" class="card p-6 mb-8 hidden">
-                        <h3 class="text-xl font-bold mb-4">Participação dos Alunos</h3>
+                        <h3 class="text-xl font-bold mb-4 flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                            Participação dos Alunos
+                        </h3>
                         <ul id="student-participation-list" class="space-y-2">
-                            </ul>
+                            <!-- Student stats will be rendered here -->
+                        </ul>
                     </div>
 
+                    <!-- Admin Panel Card -->
                     <div id="admin-panel-card" class="card p-6 hidden">
-                        <h3 class="text-xl font-bold mb-4">Painel do Professor</h3>
-                        <p class="text-gray-700 mb-4">Gerencie livros e tópicos de discussão.</p>
-                        <button id="view-all-comments-btn" class="btn btn-primary w-full mb-4">Ver Todos os Comentários</button>
-                        <button id="manage-books-btn" class="btn btn-primary w-full mb-4">Gerenciar Livros</button>
-                        <button id="manage-students-btn" class="btn btn-primary w-full">Gerenciar Alunos</button> </div>
+                        <h3 class="text-xl font-bold mb-4 flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            Painel do Professor
+                        </h3>
+                        <p class="text-gray-700 mb-4">Gerencie livros, tópicos e acompanhe a participação dos alunos.</p>
+                        <div class="space-y-3">
+                            <button id="view-all-comments-btn" class="btn btn-primary w-full">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                                </svg>
+                                Ver Todos os Comentários
+                            </button>
+                            <button id="manage-students-btn" class="btn btn-primary w-full">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                                </svg>
+                                Gerenciar Alunos
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
-
-        <div id="book-detail-modal" class="modal">
-            <div class="modal-content">
-                <span class="close-button" onclick="closeModal('book-detail-modal')">&times;</span>
-                <div id="book-detail-content">
-                    <div class="flex flex-col md:flex-row items-center md:items-start space-y-4 md:space-y-0 md:space-x-6 mb-6">
-                        <img id="detail-book-cover" src="" alt="Capa do Livro" class="w-36 h-54 object-cover rounded-lg shadow-md">
-                        <div>
-                            <h3 id="detail-book-title" class="text-3xl font-bold mb-2"></h3>
-                            <p id="detail-book-author" class="text-lg text-gray-700 mb-4"></p>
-                            <p id="detail-book-description" class="text-gray-800"></p>
-                        </div>
-                    </div>
-
-                    <div class="mb-6">
-                        <h4 class="text-xl font-bold mb-3">Tópicos de Discussão</h4>
-                        <div id="discussion-topics-section" class="space-y-2 text-gray-700">
-                            </div>
-                    </div>
-
-                    <div class="mb-6">
-                        <h4 class="text-xl font-bold mb-3">Comentários</h4>
-                        <div id="comments-section" class="space-y-4">
-                            </div>
-                    </div>
-
-                    <div class="mt-6">
-                        <h4 class="text-xl font-bold mb-3">Adicionar Comentário</h4>
-                        <textarea id="new-comment-input" class="input-field h-24 mb-4" placeholder="Escreva seu comentário aqui..."></textarea>
-                        <button id="submit-comment-btn" class="btn btn-primary w-full">Comentar</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div id="add-edit-book-modal" class="modal">
-            <div class="modal-content">
-                <span class="close-button" onclick="closeModal('add-edit-book-modal')">&times;</span>
-                <h2 id="book-modal-title" class="text-2xl font-bold mb-6">Adicionar Novo Livro</h2>
-                <form id="book-form" class="space-y-4">
-                    <div>
-                        <label for="book-title" class="block text-gray-700 text-sm font-bold mb-2">Título:</label>
-                        <input type="text" id="book-title" class="input-field" required>
-                    </div>
-                    <div>
-                        <label for="book-author" class="block text-gray-700 text-sm font-bold mb-2">Autor:</label>
-                        <input type="text" id="book-author" class="input-field" required>
-                    </div>
-                    <div>
-                        <label for="book-description" class="block text-gray-700 text-sm font-bold mb-2">Descrição:</label>
-                        <textarea id="book-description" class="input-field h-24" required></textarea>
-                    </div>
-                    <div>
-                        <label for="book-cover-image" class="block text-gray-700 text-sm font-bold mb-2">URL da Capa (opcional):</label>
-                        <input type="url" id="book-cover-image" class="input-field" placeholder="https://placehold.co/100x150">
-                    </div>
-                    <button type="submit" class="btn btn-primary w-full">Salvar Livro</button>
-                </form>
-            </div>
-        </div>
-
-        <div id="discussion-topics-modal" class="modal">
-            <div class="modal-content">
-                <span class="close-button" onclick="closeModal('discussion-topics-modal')">&times;</span>
-                <h2 class="text-2xl font-bold mb-6">Tópicos de Discussão para "<span id="discussion-book-title"></span>"</h2>
-                <div id="discussion-topics-list" class="mb-4">
-                    </div>
-                <div id="add-topic-section" class="hidden">
-                    <label for="new-topic-input" class="block text-gray-700 text-sm font-bold mb-2">Novo Tópico:</label>
-                    <textarea id="new-topic-input" class="input-field h-20 mb-4" placeholder="Sugira um novo tópico de discussão"></textarea>
-                    <button id="add-topic-btn" class="btn btn-primary w-full">Adicionar Tópico</button>
-                </div>
-            </div>
-        </div>
-
-        <div id="all-comments-modal" class="modal">
-            <div class="modal-content">
-                <span class="close-button" onclick="closeModal('all-comments-modal')">&times;</span>
-                <h2 class="text-2xl font-bold mb-6">Todos os Comentários</h2>
-                <div id="all-comments-list" class="space-y-4">
-                    </div>
-            </div>
-        </div>
-
-        <div id="manage-students-modal" class="modal">
-            <div class="modal-content">
-                <span class="close-button" onclick="closeModal('manage-students-modal')">&times;</span>
-                <h2 class="text-2xl font-bold mb-6">Gerenciar Alunos</h2>
-                <div id="student-management-list" class="space-y-4">
-                    </div>
-            </div>
-        </div>
-
-        <div id="confirmation-modal" class="modal">
-            <div class="modal-content">
-                <h3 id="confirmation-message" class="text-xl font-bold mb-6 text-center"></h3>
-                <div class="flex justify-center space-x-4">
-                    <button id="confirm-yes" class="btn btn-danger">Sim</button>
-                    <button id="confirm-no" class="btn btn-secondary">Não</button>
-                </div>
-            </div>
-        </div>
-
     </main>
 
+    <!-- Footer -->
     <footer class="bg-gray-800 text-white p-4 text-center mt-8">
         <div class="container">
-            <p>2025 Literosfera. Projeto de Leitura Literária | LPT | Escola Januário E. de Lima | Profº.Sérgio Araújo.</p>
+            <p class="text-sm">
+                © 2025 Literosfera - Projeto de Leitura Literária
+            </p>
+            <p class="text-xs text-gray-400 mt-1">
+                LPT | Escola Januário E. de Lima | Profº Sérgio Araújo
+            </p>
         </div>
     </footer>
 
-    <script>
-        // JSONBin API Configuration
-        // IMPORTANT: Replace 'YOUR_JSONBIN_API_KEY' with your actual JSONBin.io Secret Key.
-        // You can find this in your JSONBin.io account settings.
-        const JSONBIN_API_KEY = '$2a$10$IpQx6P1TYM.APoaVOe8YTebLap8hnOPm5uuq5XhwiLS3YqgMP.g8e';
-        // IMPORTANT: Replace 'YOUR_JSONBIN_BIN_ID' with the ID of your JSONBin.io bin.
-        // This is the ID of the bin you created (e.g., '60f...').
-        const JSONBIN_BIN_ID = '6835db578561e97a501c324b';
-        const JSONBIN_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`;
-
-        // Global state
-        let appData = {
-            books: [],
-            users: [],
-            comments: []
-        };
-        let currentUser = null;
-        let currentBookId = null; // Used for book detail and discussion topics modals
-
-        // Admin password (for demonstration purposes - not secure for production)
-        const ADMIN_PASSWORD = 'januesc025'; // SENHA INSERIDA AQUI!
-
-        // DOM Elements
-        const loginSection = document.getElementById('login-section');
-        const appSection = document.getElementById('app-section');
-        const usernameInput = document.getElementById('username-input');
-        const roleSelect = document.getElementById('role-select');
-        const adminPasswordField = document.getElementById('admin-password-field');
-        const adminPasswordInput = document.getElementById('admin-password-input');
-        const loginBtn = document.getElementById('login-btn');
-        const logoutBtn = document.getElementById('logout-btn');
-        const currentUserDisplay = document.getElementById('current-user-display');
-        const bookListDiv = document.getElementById('book-list');
-        const addBookBtn = document.getElementById('add-book-btn');
-        const myParticipationCard = document.getElementById('my-participation-card');
-        const myCommentCountSpan = document.getElementById('my-comment-count');
-        const overallParticipationCard = document.getElementById('overall-participation-card');
-        const studentParticipationList = document.getElementById('student-participation-list');
-        const adminPanelCard = document.getElementById('admin-panel-card');
-        const viewAllCommentsBtn = document.getElementById('view-all-comments-btn');
-        const manageBooksBtn = document.getElementById('manage-books-btn');
-        const manageStudentsBtn = document.getElementById('manage-students-btn'); // Novo
-
-        // Modals
-        const bookDetailModal = document.getElementById('book-detail-modal');
-        const bookDetailContent = document.getElementById('book-detail-content');
-        const detailBookCover = document.getElementById('detail-book-cover');
-        const detailBookTitle = document.getElementById('detail-book-title');
-        const detailBookAuthor = document.getElementById('detail-book-author');
-        const detailBookDescription = document.getElementById('detail-book-description');
-        const discussionTopicsSection = document.getElementById('discussion-topics-section');
-        const commentsSection = document.getElementById('comments-section');
-        const newCommentInput = document.getElementById('new-comment-input');
-        const submitCommentBtn = document.getElementById('submit-comment-btn');
-
-        const addEditBookModal = document.getElementById('add-edit-book-modal');
-        const bookModalTitle = document.getElementById('book-modal-title');
-        const bookForm = document.getElementById('book-form');
-        const bookTitleInput = document.getElementById('book-title');
-        const bookAuthorInput = document.getElementById('book-author');
-        const bookDescriptionInput = document.getElementById('book-description');
-        const bookCoverImageInput = document.getElementById('book-cover-image');
-        const discussionTopicsModal = document.getElementById('discussion-topics-modal');
-        const discussionBookTitleSpan = document.getElementById('discussion-book-title');
-        const discussionTopicsList = document.getElementById('discussion-topics-list');
-        const addTopicSection = document.getElementById('add-topic-section');
-        const newTopicInput = document.getElementById('new-topic-input');
-        const addTopicBtn = document.getElementById('add-topic-btn');
-        const allCommentsModal = document.getElementById('all-comments-modal');
-        const allCommentsList = document.getElementById('all-comments-list');
-        const confirmationModal = document.getElementById('confirmation-modal');
-        const confirmationMessage = document.getElementById('confirmation-message');
-        const confirmYesBtn = document.getElementById('confirm-yes');
-        const confirmNoBtn = document.getElementById('confirm-no');
-        const manageStudentsModal = document.getElementById('manage-students-modal'); // Novo
-        const studentManagementList = document.getElementById('student-management-list'); // Novo
-
-        // --- Utility Functions ---
-
-        /**
-         * Generates a unique ID.
-         * @returns {string} A unique ID.
-         */
-        function generateUniqueId() {
-            return '_' + Math.random().toString(36).substr(2, 9);
-        }
-
-        /**
-         * Displays a modal.
-         * @param {HTMLElement} modalElement The modal element to display.
-         */
-        function showModal(modalElement) {
-            modalElement.style.display = 'flex';
-        }
-
-        /**
-         * Hides a modal.
-         * @param {string} modalId The ID of the modal element to hide.
-         */
-        function closeModal(modalId) {
-            document.getElementById(modalId).style.display = 'none';
-        }
-
-        /**
-         * Shows a custom confirmation dialog.
-         * @param {string} message The message to display.
-         * @returns {Promise<boolean>} A promise that resolves to true if confirmed, false otherwise.
-         */
-        function showConfirmation(message) {
-            return new Promise((resolve) => {
-                confirmationMessage.textContent = message;
-                showModal(confirmationModal);
-
-                const onConfirm = () => {
-                    closeModal('confirmation-modal');
-                    confirmYesBtn.removeEventListener('click', onConfirm);
-                    confirmNoBtn.removeEventListener('click', onCancel);
-                    resolve(true);
-                };
-
-                const onCancel = () => {
-                    closeModal('confirmation-modal');
-                    confirmYesBtn.removeEventListener('click', onConfirm);
-                    confirmNoBtn.removeEventListener('click', onCancel);
-                    resolve(false);
-                };
-
-                confirmYesBtn.addEventListener('click', onConfirm);
-                confirmNoBtn.addEventListener('click', onCancel);
-            });
-        }
-
-        // --- JSONBin API Interactions ---
-
-        /**
-         * Fetches data from JSONBin.
-         * @returns {Promise<object>} The application data.
-         */
-        async function fetchData() {
-            // Check for placeholder API key or bin ID
-            if (JSONBIN_API_KEY === 'YOUR_JSONBIN_API_KEY' || JSONBIN_BIN_ID === 'YOUR_JSONBIN_BIN_ID') {
-                console.error('ERRO: Por favor, substitua YOUR_JSONBIN_API_KEY e YOUR_JSONBIN_BIN_ID com suas credenciais reais do JSONBin.io.');
-                showConfirmation('Erro de Configuração: Por favor, substitua YOUR_JSONBIN_API_KEY e YOUR_JSONBIN_BIN_ID no código.');
-                return { books: [], users: [], comments: [] }; // Return default empty data
-            }
-
-            try {
-                const response = await fetch(JSONBIN_URL, {
-                    method: 'GET',
-                    headers: {
-                        'X-Master-Key': JSONBIN_API_KEY,
-                        'Content-Type': 'application/json'
-                    }
-                });
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
-                const data = await response.json();
-                // JSONBin wraps the actual data in a 'record' field
-                return data.record;
-            } catch (error) {
-                console.error('Erro ao buscar dados do JSONBin:', error);
-                // Return default structure if bin is empty or error occurs
-                return { books: [], users: [], comments: [] };
-            }
-        }
-
-        /**
-         * Saves data to JSONBin (overwrites existing data).
-         * @param {object} dataToSave The data object to save.
-         */
-        async function saveData(dataToSave) {
-            // Check for placeholder API key or bin ID before saving
-            if (JSONBIN_API_KEY === 'YOUR_JSONBIN_API_KEY' || JSONBIN_BIN_ID === 'YOUR_JSONBIN_BIN_ID') {
-                console.error('ERRO: Não é possível salvar dados. Por favor, substitua YOUR_JSONBIN_API_KEY e YOUR_JSONBIN_BIN_ID com suas credenciais reais do JSONBin.io.');
-                showConfirmation('Erro de Configuração: Não é possível salvar dados. Por favor, substitua YOUR_JSONBIN_API_KEY e YOUR_JSONBIN_BIN_ID no código.');
-                return;
-            }
-
-            console.log('Dados sendo salvos no JSONBin:', dataToSave); // Added for debugging
-
-            try {
-                const response = await fetch(JSONBIN_URL, {
-                    method: 'PUT',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-Master-Key': JSONBIN_API_KEY
-                    },
-                    body: JSON.stringify(dataToSave)
-                });
-                if (!response.ok) {
-                    const errorBody = await response.text(); // Get response body for more details
-                    throw new Error(`HTTP error! status: ${response.status}, message: ${response.statusText}, body: ${errorBody}`);
-                }
-                console.log('Dados salvos com sucesso no JSONBin.');
-            } catch (error) {
-                console.error('Erro ao salvar dados no JSONBin:', error);
-                showConfirmation(`Erro ao salvar dados: ${error.message}. Por favor, verifique suas credenciais JSONBin e permissões.`);
-            }
-        }
-
-        // --- Authentication ---
-
-        /**
-         * Handles user login.
-         */
-        async function handleLogin() {
-            const username = usernameInput.value.trim();
-            const role = roleSelect.value;
-            const password = adminPasswordInput.value; // Get password value
-
-            if (!username) {
-                showConfirmation('Por favor, digite seu nome.');
-                return;
-            }
-
-            if (role === 'admin') {
-                if (password !== ADMIN_PASSWORD) {
-                    showConfirmation('Senha do professor incorreta.');
-                    adminPasswordInput.value = ''; // Clear password field
-                    return;
-                }
-            }
-
-            // Check if user already exists or create new
-            let user = appData.users.find(u => u.name === username && u.role === role);
-            if (!user) {
-                user = { id: generateUniqueId(), name: username, role: role };
-                appData.users.push(user);
-                await saveData(appData);
-            }
-
-            currentUser = user;
-            localStorage.setItem('currentUser', JSON.stringify(currentUser));
-            renderApp();
-        }
-
-        /**
-         * Handles user logout.
-         */
-        function handleLogout() {
-            currentUser = null;
-            localStorage.removeItem('currentUser');
-            location.reload(); // Reload to show login screen
-        }
-
-        /**
-         * Toggles the visibility of the admin password field.
-         */
-        function toggleAdminPasswordField() {
-            if (roleSelect.value === 'admin') {
-                adminPasswordField.classList.remove('hidden');
-            } else {
-                adminPasswordField.classList.add('hidden');
-                adminPasswordInput.value = ''; // Clear password when hidden
-            }
-        }
-
-        // --- Rendering Functions ---
-
-        /**
-         * Renders the main application view based on user role.
-         */
-        function renderApp() {
-            if (currentUser) {
-                loginSection.classList.add('hidden');
-                appSection.classList.remove('hidden');
-                currentUserDisplay.textContent = `Olá, ${currentUser.name} (${currentUser.role === 'admin' ? 'Professor' : 'Aluno'})`;
-                logoutBtn.classList.remove('hidden');
-
-                renderBookList();
-                updateParticipationDisplay();
-
-                if (currentUser.role === 'admin') {
-                    addBookBtn.classList.remove('hidden');
-                    myParticipationCard.classList.add('hidden');
-                    overallParticipationCard.classList.remove('hidden');
-                    adminPanelCard.classList.remove('hidden');
-                } else {
-                    addBookBtn.classList.add('hidden');
-                    myParticipationCard.classList.remove('hidden');
-                    overallParticipationCard.classList.add('hidden');
-                    adminPanelCard.classList.add('hidden');
-                }
-            } else {
-                loginSection.classList.remove('hidden');
-                appSection.classList.add('hidden');
-                logoutBtn.classList.add('hidden');
-            }
-        }
-
-        /**
-         * Renders the list of books.
-         */
-        function renderBookList() {
-            bookListDiv.innerHTML = '';
-            if (appData.books.length === 0) {
-                bookListDiv.innerHTML = '<p class="text-gray-600 text-center col-span-full">Nenhum livro cadastrado ainda. O professor pode adicionar novos livros.</p>';
-                return;
-            }
-
-            appData.books.forEach(book => {
-                const bookCard = document.createElement('div');
-                bookCard.className = 'card cursor-pointer hover:shadow-lg transition-shadow duration-200';
-                bookCard.innerHTML = `
-                    <img src="${book.coverImage || 'https://placehold.co/100x150/E0F2F7/000?text=Capa+Indisponível'}" alt="Capa do Livro" class="w-24 h-36 object-cover rounded-md mx-auto mb-4">
-                    <h3 class="text-lg font-bold text-center mb-2">${book.title}</h3>
-                    <p class="text-sm text-gray-600 text-center">Autor: ${book.author}</p>
-                    <div class="flex flex-col items-center mt-4 space-y-2 md:flex-row md:space-x-2">
-                        <button class="btn btn-primary btn-sm view-book-btn w-full md:w-auto" data-book-id="${book.id}">Ver Detalhes</button>
-                        ${currentUser.role === 'admin' ? `
-                            <button class="btn btn-secondary btn-sm manage-topics-btn w-full md:w-auto" data-book-id="${book.id}">Tópicos</button>
-                            <button class="btn btn-danger btn-sm delete-book-btn w-full md:w-auto" data-book-id="${book.id}">Excluir</button>
-                        ` : ''}
-                    </div>
-                `;
-                bookListDiv.appendChild(bookCard);
-            });
-
-            // Add event listeners for book actions
-            document.querySelectorAll('.view-book-btn').forEach(button => {
-                button.addEventListener('click', (event) => {
-                    const bookId = event.target.dataset.bookId;
-                    displayBookDetails(bookId);
-                });
-            });
-
-            if (currentUser.role === 'admin') {
-                document.querySelectorAll('.manage-topics-btn').forEach(button => {
-                    button.addEventListener('click', (event) => {
-                        const bookId = event.target.dataset.bookId;
-                        displayDiscussionTopics(bookId);
-                    });
-                });
-                document.querySelectorAll('.delete-book-btn').forEach(button => {
-                    button.addEventListener('click', async (event) => {
-                        const bookId = event.target.dataset.bookId;
-                        const book = appData.books.find(b => b.id === bookId);
-                        if (book) {
-                            const confirmed = await showConfirmation(`Tem certeza que deseja excluir o livro "${book.title}"? Todos os comentários relacionados também serão removidos.`);
-                            if (confirmed) {
-                                deleteBook(bookId);
-                            }
-                        }
-                    });
-                });
-            }
-        }
-
-        /**
-         * Renders the comments section for a specific book.
-         * @param {string} bookId The ID of the book.
-         */
-        function renderCommentsSection(bookId) {
-            const bookComments = appData.comments.filter(c => c.bookId === bookId && !c.parentCommentId);
-            commentsSection.innerHTML = ''; // Clear previous comments
-
-            if (bookComments.length > 0) {
-                commentsSection.innerHTML = bookComments.map(comment => renderComment(comment)).join('');
-            } else {
-                commentsSection.innerHTML = '<p class="text-gray-600">Nenhum comentário ainda. Seja o primeiro a comentar!</p>';
-            }
-
-            // Re-attach event listeners for reply buttons after rendering comments
-            document.querySelectorAll('.reply-comment-btn').forEach(button => {
-                button.addEventListener('click', (event) => {
-                    const commentId = event.target.dataset.commentId;
-                    showReplyForm(commentId);
-                });
-            });
-
-            // Re-attach event listeners for delete comment buttons (for admin)
-            if (currentUser.role === 'admin') {
-                document.querySelectorAll('.delete-comment-btn').forEach(button => {
-                    button.addEventListener('click', async (event) => {
-                        const commentId = event.target.dataset.commentId;
-                        const confirmed = await showConfirmation('Tem certeza que deseja excluir este comentário e suas respostas?');
-                        if (confirmed) {
-                            deleteComment(commentId);
-                        }
-                    });
-                });
-            }
-        }
-
-        /**
-         * Renders the discussion topics section for a specific book.
-         * @param {string} bookId The ID of the book.
-         */
-        function renderDiscussionTopicsSection(bookId) {
-            const book = appData.books.find(b => b.id === bookId);
-            if (!book) return;
-
-            discussionTopicsSection.innerHTML = ''; // Clear previous topics
-
-            if (book.discussionTopics && book.discussionTopics.length > 0) {
-                discussionTopicsSection.innerHTML = `
-                    <ul class="list-disc list-inside space-y-2 text-gray-700">
-                        ${book.discussionTopics.map(topic => `<li>${topic}</li>`).join('')}
-                    </ul>
-                `;
-            } else {
-                discussionTopicsSection.innerHTML = '<p class="text-gray-600">Nenhum tópico de discussão sugerido ainda.</p>';
-            }
-        }
-
-
-        /**
-         * Displays details for a specific book in a modal.
-         * @param {string} bookId The ID of the book to display.
-         */
-        function displayBookDetails(bookId) {
-            currentBookId = bookId;
-            const book = appData.books.find(b => b.id === bookId);
-            if (!book) return;
-
-            // Populate static book details
-            detailBookCover.src = book.coverImage || 'https://placehold.co/150x225/E0F2F7/000?text=Capa+Indisponível';
-            detailBookTitle.textContent = book.title;
-            detailBookAuthor.textContent = `Autor: ${book.author}`;
-            detailBookDescription.textContent = book.description;
-
-            // Render dynamic sections
-            renderDiscussionTopicsSection(bookId);
-            renderCommentsSection(bookId);
-
-            // Ensure the main comment input is cleared when opening a new book's details
-            newCommentInput.value = '';
-
-            // Attach listener for the main comment button (only once)
-            // This listener is outside the comments section, so it's stable.
-            submitCommentBtn.onclick = () => addComment(null); // Pass null for top-level comment
-
-            showModal(bookDetailModal);
-        }
-
-        /**
-         * Renders a single comment and its replies.
-         * @param {object} comment The comment object.
-         * @param {number} level The nesting level for replies.
-         * @returns {string} HTML string for the comment.
-         */
-        function renderComment(comment, level = 0) {
-            const commentUser = appData.users.find(u => u.id === comment.userId);
-            console.log('Rendering comment:', comment, 'Commenter:', commentUser); // Added for debugging
-            const replies = appData.comments.filter(c => c.parentCommentId === comment.id);
-            const indentClass = level > 0 ? `ml-${level * 4}` : ''; // Tailwind spacing classes
-
-            return `
-                <div class="card p-4 ${indentClass} border-l-4 border-blue-200">
-                    <p class="font-semibold text-blue-700">${commentUser ? commentUser.name : 'Usuário Desconhecido'}</p>
-                    <p class="text-gray-800 mt-1">${comment.text}</p>
-                    <p class="text-xs text-gray-500 mt-2">${new Date(comment.timestamp).toLocaleString()}</p>
-                    <div class="mt-2 flex space-x-2">
-                        <button class="btn btn-secondary btn-sm reply-comment-btn" data-comment-id="${comment.id}">Responder</button>
-                        ${currentUser.role === 'admin' ? `
-                            <button class="btn btn-danger btn-sm delete-comment-btn" data-comment-id="${comment.id}">Excluir</button>
-                        ` : ''}
-                    </div>
-                    <div id="reply-form-${comment.id}" class="mt-4 hidden">
-                        <textarea class="input-field h-20 mb-2 reply-input" data-comment-id="${comment.id}" placeholder="Responda a este comentário..."></textarea>
-                        <button class="btn btn-primary btn-sm submit-reply-btn" data-comment-id="${comment.id}">Enviar Resposta</button>
-                        <button class="btn btn-secondary btn-sm cancel-reply-btn" data-comment-id="${comment.id}">Cancelar</button>
-                    </div>
-                    <div class="replies-section mt-4 space-y-3">
-                        ${replies.map(reply => renderComment(reply, level + 1)).join('')}
+    <!-- Modals -->
+    
+    <!-- Book Detail Modal -->
+    <div id="book-detail-modal" class="modal">
+        <div class="modal-content max-w-3xl">
+            <span class="close-button" onclick="closeModal('book-detail-modal')">&times;</span>
+            <div id="book-detail-content">
+                <div class="flex flex-col md:flex-row items-center md:items-start space-y-4 md:space-y-0 md:space-x-6 mb-6">
+                    <img id="detail-book-cover" src="" alt="Capa do Livro" class="w-36 h-54 object-cover rounded-lg shadow-md">
+                    <div class="flex-1">
+                        <h3 id="detail-book-title" class="text-3xl font-bold mb-2"></h3>
+                        <p id="detail-book-author" class="text-lg text-gray-700 mb-4"></p>
+                        <p id="detail-book-description" class="text-gray-800"></p>
                     </div>
                 </div>
-            `;
-        }
 
-        /**
-         * Shows the reply form for a specific comment.
-         * @param {string} commentId The ID of the comment to reply to.
-         */
-        function showReplyForm(commentId) {
-            // Hide all other reply forms first to avoid multiple open forms
-            document.querySelectorAll('[id^="reply-form-"]').forEach(form => form.classList.add('hidden'));
-
-            const replyForm = document.getElementById(`reply-form-${commentId}`);
-            if (replyForm) {
-                replyForm.classList.remove('hidden');
-                const replyInput = replyForm.querySelector('.reply-input');
-                if (replyInput) {
-                    replyInput.focus();
-                    replyInput.value = ''; // Clear the input when showing the form
-                }
-
-                // Attach listeners for the specific reply form's buttons
-                const submitReplyBtn = replyForm.querySelector('.submit-reply-btn');
-                const cancelReplyBtn = replyForm.querySelector('.cancel-reply-btn');
-
-                // Remove previous listeners to prevent multiple attachments
-                // Clone the nodes to remove all previous event listeners
-                const newSubmitReplyBtn = submitReplyBtn.cloneNode(true);
-                submitReplyBtn.parentNode.replaceChild(newSubmitReplyBtn, submitReplyBtn);
-
-                const newCancelReplyBtn = cancelReplyBtn.cloneNode(true);
-                cancelReplyBtn.parentNode.replaceChild(newCancelReplyBtn, cancelReplyBtn);
-
-                // Add new listeners
-                newSubmitReplyBtn.addEventListener('click', () => addComment(commentId));
-                newCancelReplyBtn.addEventListener('click', () => replyForm.classList.add('hidden'));
-            }
-        }
-
-        /**
-         * Updates the participation display for students and admin.
-         */
-        function updateParticipationDisplay() {
-            if (currentUser && currentUser.role === 'student') {
-                const myComments = appData.comments.filter(c => c.userId === currentUser.id);
-                myCommentCountSpan.textContent = myComments.length;
-            } else if (currentUser && currentUser.role === 'admin') {
-                const studentUsers = appData.users.filter(u => u.role === 'student');
-                const participationMap = {};
-
-                studentUsers.forEach(student => {
-                    const commentsByStudent = appData.comments.filter(c => c.userId === student.id);
-                    participationMap[student.id] = {
-                        name: student.name,
-                        commentCount: commentsByStudent.length
-                    };
-                });
-
-                studentParticipationList.innerHTML = '';
-                if (Object.keys(participationMap).length === 0) {
-                    studentParticipationList.innerHTML = '<p class="text-gray-600">Nenhum aluno cadastrado ou nenhum comentário ainda.</p>';
-                } else {
-                    Object.values(participationMap).forEach(studentData => {
-                        const listItem = document.createElement('li');
-                        listItem.className = 'flex justify-between items-center py-2 border-b border-gray-200 last:border-b-0';
-                        listItem.innerHTML = `
-                            <span class="font-medium">${studentData.name}</span>
-                            <span class="text-blue-600 font-bold">${studentData.commentCount} comentários</span>
-                        `;
-                        studentParticipationList.appendChild(listItem);
-                    });
-                }
-                // Always refresh the management list if open
-                if (manageStudentsModal.style.display === 'flex') {
-                    displayManageStudents();
-                }
-            }
-        }
-
-        /**
-         * Displays discussion topics for a book in a modal.
-         * @param {string} bookId The ID of the book.
-         */
-        function displayDiscussionTopics(bookId) {
-            currentBookId = bookId;
-            const book = appData.books.find(b => b.id === bookId);
-            if (!book) return;
-
-            discussionBookTitleSpan.textContent = book.title;
-            discussionTopicsList.innerHTML = '';
-
-            if (book.discussionTopics && book.discussionTopics.length > 0) {
-                book.discussionTopics.forEach((topic, index) => {
-                    const topicItem = document.createElement('div');
-                    topicItem.className = 'flex justify-between items-center p-3 border-b border-gray-200 last:border-b-0';
-                    topicItem.innerHTML = `
-                        <p class="text-gray-800 flex-grow">${topic}</p>
-                        ${currentUser && currentUser.role === 'admin' ? `
-                            <button class="btn btn-danger btn-sm ml-4 delete-topic-btn" data-topic-index="${index}">Remover</button>
-                        ` : ''}
-                    `;
-                    discussionTopicsList.appendChild(topicItem);
-                });
-            } else {
-                discussionTopicsList.innerHTML = '<p class="text-gray-600">Nenhum tópico de discussão para este livro ainda.</p>';
-            }
-
-            if (currentUser && currentUser.role === 'admin') {
-                addTopicSection.classList.remove('hidden');
-                document.querySelectorAll('.delete-topic-btn').forEach(button => {
-                    button.addEventListener('click', async (event) => {
-                        const topicIndex = parseInt(event.target.dataset.topicIndex);
-                        const confirmed = await showConfirmation('Tem certeza que deseja remover este tópico?');
-                        if (confirmed) {
-                            removeDiscussionTopic(bookId, topicIndex);
-                        }
-                    });
-                });
-            } else {
-                addTopicSection.classList.add('hidden');
-            }
-
-            showModal(discussionTopicsModal);
-        }
-
-        /**
-         * Displays all comments in a modal (Admin view).
-         */
-        function displayAllComments() {
-            allCommentsList.innerHTML = '';
-            if (appData.comments.length === 0) {
-                allCommentsList.innerHTML = '<p class="text-gray-600 text-center">Nenhum comentário cadastrado ainda.</p>';
-                return;
-            }
-
-            // Sort comments by timestamp, newest first
-            const sortedComments = [...appData.comments].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-
-            sortedComments.forEach(comment => {
-                const commentUser = appData.users.find(u => u.id === comment.userId);
-                const commentedBook = appData.books.find(b => b.id === comment.bookId);
-                const parentComment = comment.parentCommentId ? appData.comments.find(c => c.id === comment.parentCommentId) : null;
-                const parentCommentUser = parentComment ? appData.users.find(u => u.id === parentComment.userId) : null;
-
-                const commentItem = document.createElement('div');
-                commentItem.className = 'card p-4 border-l-4 border-blue-200';
-                commentItem.innerHTML = `
-                    <p class="font-semibold text-blue-700">${commentUser ? commentUser.name : 'Usuário Desconhecido'}</p>
-                    <p class="text-sm text-gray-600">Livro: <span class="font-medium">${commentedBook ? commentedBook.title : 'Desconhecido'}</span></p>
-                    ${parentComment ? `<p class="text-sm text-gray-600">Em resposta a: <span class="font-medium">${parentCommentUser ? parentCommentUser.name : 'Desconhecido'}</span></p>` : ''}
-                    <p class="text-gray-800 mt-1">${comment.text}</p>
-                    <p class="text-xs text-gray-500 mt-2">${new Date(comment.timestamp).toLocaleString()}</p>
-                    <div class="mt-2">
-                        <button class="btn btn-danger btn-sm delete-comment-btn" data-comment-id="${comment.id}">Excluir</button>
+                <div class="mb-6">
+                    <h4 class="text-xl font-bold mb-3 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
+                        </svg>
+                        Tópicos de Discussão
+                    </h4>
+                    <div id="discussion-topics-section" class="space-y-2 text-gray-700">
+                        <!-- Topics will be rendered here -->
                     </div>
-                `;
-                allCommentsList.appendChild(commentItem);
-            });
+                </div>
 
-            document.querySelectorAll('.delete-comment-btn').forEach(button => {
-                button.addEventListener('click', async (event) => {
-                    const commentId = event.target.dataset.commentId;
-                    const confirmed = await showConfirmation('Tem certeza que deseja excluir este comentário e suas respostas?');
-                    if (confirmed) {
-                        deleteComment(commentId);
-                    }
-                });
-            });
-
-            showModal(allCommentsModal);
-        }
-
-        /**
-         * Displays the student management modal (Admin view).
-         */
-        function displayManageStudents() {
-            studentManagementList.innerHTML = '';
-            const studentUsers = appData.users.filter(u => u.role === 'student');
-
-            if (studentUsers.length === 0) {
-                studentManagementList.innerHTML = '<p class="text-gray-600 text-center">Nenhum aluno cadastrado ainda.</p>';
-                showModal(manageStudentsModal);
-                return;
-            }
-
-            studentUsers.forEach(student => {
-                const commentCount = appData.comments.filter(c => c.userId === student.id).length;
-                const studentItem = document.createElement('div');
-                studentItem.className = 'card p-4 flex justify-between items-center';
-                studentItem.innerHTML = `
-                    <div>
-                        <p class="font-semibold text-blue-700">${student.name}</p>
-                        <p class="text-sm text-gray-600">${commentCount} comentários</p>
+                <div class="mb-6">
+                    <h4 class="text-xl font-bold mb-3 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                        </svg>
+                        Comentários
+                    </h4>
+                    <div id="comments-section" class="space-y-4 max-h-64 overflow-y-auto">
+                        <!-- Comments will be rendered here -->
                     </div>
-                    <button class="btn btn-danger btn-sm delete-student-btn" data-user-id="${student.id}">Excluir Aluno</button>
-                `;
-                studentManagementList.appendChild(studentItem);
-            });
+                </div>
 
-            document.querySelectorAll('.delete-student-btn').forEach(button => {
-                button.addEventListener('click', async (event) => {
-                    const userIdToDelete = event.target.dataset.userId;
-                    const userToDelete = appData.users.find(u => u.id === userIdToDelete);
-                    if (userToDelete) {
-                        const confirmed = await showConfirmation(`Tem certeza que deseja excluir o aluno "${userToDelete.name}"? Todos os seus comentários também serão removidos.`);
-                        if (confirmed) {
-                            deleteUser(userIdToDelete);
-                        }
-                    }
-                });
-            });
+                <div class="mt-6">
+                    <h4 class="text-xl font-bold mb-3">Adicionar Comentário</h4>
+                    <textarea 
+                        id="new-comment-input" 
+                        class="input-field h-24 mb-4" 
+                        placeholder="Escreva seu comentário aqui... (Pressione Enter para enviar)"
+                    ></textarea>
+                    <button id="submit-comment-btn" class="btn btn-primary w-full">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                        </svg>
+                        Comentar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
-            showModal(manageStudentsModal);
-        }
+    <!-- Add/Edit Book Modal -->
+    <div id="add-edit-book-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal('add-edit-book-modal')">&times;</span>
+            <h2 id="book-modal-title" class="text-2xl font-bold mb-6">Adicionar Novo Livro</h2>
+            <form id="book-form" class="space-y-4">
+                <div>
+                    <label for="book-title" class="block text-gray-700 text-sm font-bold mb-2">Título:</label>
+                    <input type="text" id="book-title" class="input-field" required>
+                </div>
+                <div>
+                    <label for="book-author" class="block text-gray-700 text-sm font-bold mb-2">Autor:</label>
+                    <input type="text" id="book-author" class="input-field" required>
+                </div>
+                <div>
+                    <label for="book-description" class="block text-gray-700 text-sm font-bold mb-2">Descrição:</label>
+                    <textarea id="book-description" class="input-field h-24" required></textarea>
+                </div>
+                <div>
+                    <label for="book-cover-image" class="block text-gray-700 text-sm font-bold mb-2">
+                        URL da Capa (opcional):
+                    </label>
+                    <input 
+                        type="url" 
+                        id="book-cover-image" 
+                        class="input-field" 
+                        placeholder="https://example.com/capa.jpg"
+                    >
+                </div>
+                <button type="submit" class="btn btn-primary w-full">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+                    </svg>
+                    Salvar Livro
+                </button>
+            </form>
+        </div>
+    </div>
 
+    <!-- Discussion Topics Modal -->
+    <div id="discussion-topics-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal('discussion-topics-modal')">&times;</span>
+            <h2 class="text-2xl font-bold mb-6">
+                Tópicos de Discussão para "<span id="discussion-book-title"></span>"
+            </h2>
+            <div id="discussion-topics-list" class="mb-4">
+                <!-- Topics list (legacy) -->
+            </div>
+            <div id="add-topic-section" class="hidden">
+                <label for="new-topic-input" class="block text-gray-700 text-sm font-bold mb-2">Novo Tópico:</label>
+                <textarea 
+                    id="new-topic-input" 
+                    class="input-field h-20 mb-4" 
+                    placeholder="Sugira um novo tópico de discussão..."
+                ></textarea>
+                <button id="add-topic-btn" class="btn btn-primary w-full">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                    </svg>
+                    Adicionar Tópico
+                </button>
+            </div>
+        </div>
+    </div>
 
-        // --- Data Manipulation Functions ---
+    <!-- All Comments Modal -->
+    <div id="all-comments-modal" class="modal">
+        <div class="modal-content max-w-2xl">
+            <span class="close-button" onclick="closeModal('all-comments-modal')">&times;</span>
+            <h2 class="text-2xl font-bold mb-6 flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                </svg>
+                Todos os Comentários
+            </h2>
+            <div id="all-comments-list" class="space-y-4 max-h-96 overflow-y-auto">
+                <!-- All comments will be rendered here -->
+            </div>
+        </div>
+    </div>
 
-        /**
-         * Adds a new book or updates an existing one.
-         * @param {Event} event The form submission event.
-         * @param {string|null} bookId The ID of the book to edit, or null for a new book.
-         */
-        async function saveBook(event, bookId = null) {
-            event.preventDefault();
-            const title = bookTitleInput.value.trim();
-            const author = bookAuthorInput.value.trim();
-            const description = bookDescriptionInput.value.trim();
-            const coverImage = bookCoverImageInput.value.trim();
+    <!-- Manage Students Modal -->
+    <div id="manage-students-modal" class="modal">
+        <div class="modal-content max-w-2xl">
+            <span class="close-button" onclick="closeModal('manage-students-modal')">&times;</span>
+            <h2 class="text-2xl font-bold mb-6 flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+                Gerenciar Alunos
+            </h2>
+            <div id="student-management-list" class="space-y-4 max-h-96 overflow-y-auto">
+                <!-- Student management list will be rendered here -->
+            </div>
+        </div>
+    </div>
 
-            if (!title || !author || !description) {
-                showConfirmation('Por favor, preencha todos os campos obrigatórios.');
-                return;
-            }
+    <!-- Confirmation Modal -->
+    <div id="confirmation-modal" class="modal">
+        <div class="modal-content">
+            <h3 id="confirmation-message" class="text-xl font-bold mb-6 text-center"></h3>
+            <div class="flex justify-center space-x-4">
+                <button id="confirm-yes" class="btn btn-danger">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    Sim
+                </button>
+                <button id="confirm-no" class="btn btn-secondary">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                    Não
+                </button>
+            </div>
+        </div>
+    </div>
 
-            if (bookId) {
-                // Edit existing book
-                const bookIndex = appData.books.findIndex(b => b.id === bookId);
-                if (bookIndex !== -1) {
-                    appData.books[bookIndex] = {
-                        ...appData.books[bookIndex],
-                        title,
-                        author,
-                        description,
-                        coverImage: coverImage || 'https://placehold.co/100x150/E0F2F7/000?text=Capa+Indisponível'
-                    };
-                }
-            } else {
-                // Add new book
-                const newBook = {
-                    id: generateUniqueId(),
-                    title,
-                    author,
-                    description,
-                    coverImage: coverImage || 'https://placehold.co/100x150/E0F2F7/000?text=Capa+Indisponível',
-                    discussionTopics: []
-                };
-                appData.books.push(newBook);
-            }
-
-            await saveData(appData);
-            renderBookList();
-            closeModal('add-edit-book-modal');
-            bookForm.reset();
-        }
-
-        /**
-         * Deletes a book and its associated comments.
-         * @param {string} bookId The ID of the book to delete.
-         */
-        async function deleteBook(bookId) {
-            appData.books = appData.books.filter(b => b.id !== bookId);
-            appData.comments = appData.comments.filter(c => c.bookId !== bookId); // Remove comments for this book
-            await saveData(appData);
-            renderBookList();
-            updateParticipationDisplay();
-        }
-
-        /**
-         * Adds a new comment or reply.
-         * @param {string|null} parentCommentId The ID of the parent comment if it's a reply.
-         */
-        async function addComment(parentCommentId = null) {
-            if (!currentUser) {
-                showConfirmation('Você precisa estar logado para adicionar um comentário.');
-                console.error('Tentativa de adicionar comentário sem usuário logado.');
-                return;
-            }
-
-            let commentText;
-            if (parentCommentId) {
-                const replyInput = document.querySelector(`.reply-input[data-comment-id="${parentCommentId}"]`);
-                if (!replyInput) {
-                    console.error('Input de resposta não encontrado para o comentário pai:', parentCommentId);
-                    showConfirmation('Erro: Campo de resposta não encontrado.');
-                    return;
-                }
-                commentText = replyInput.value.trim();
-                replyInput.value = ''; // Clear immediately after getting value
-                document.getElementById(`reply-form-${parentCommentId}`).classList.add('hidden'); // Hide form
-            } else {
-                commentText = newCommentInput.value.trim();
-                newCommentInput.value = ''; // Clear main comment input
-            }
-
-
-            if (!commentText) {
-                showConfirmation('Por favor, digite seu comentário.');
-                return;
-            }
-
-            if (!currentBookId) {
-                console.error('Erro: currentBookId não está definido ao tentar adicionar comentário.');
-                showConfirmation('Erro: Livro não selecionado para o comentário.');
-                return;
-            }
-
-            const newComment = {
-                id: generateUniqueId(),
-                bookId: currentBookId,
-                userId: currentUser.id,
-                text: commentText,
-                timestamp: new Date().toISOString(),
-                parentCommentId: parentCommentId
-            };
-
-            console.log('Tentando adicionar novo comentário:', newComment); // Added for debugging
-
-            appData.comments.push(newComment);
-            await saveData(appData);
-
-            // Re-fetch data to ensure consistency with JSONBin after saving
-            appData = await fetchData(); // ADDED THIS LINE
-
-            // Only re-render the comments section, not the whole modal
-            renderCommentsSection(currentBookId);
-            updateParticipationDisplay();
-        }
-
-        /**
-         * Deletes a comment and all its replies.
-         * @param {string} commentId The ID of the comment to delete.
-         */
-        async function deleteComment(commentId) {
-            const commentsToDelete = [commentId];
-            let i = 0;
-            while (i < commentsToDelete.length) {
-                const currentId = commentsToDelete[i];
-                const replies = appData.comments.filter(c => c.parentCommentId === currentId);
-                replies.forEach(reply => commentsToDelete.push(reply.id));
-                i++;
-            }
-
-            appData.comments = appData.comments.filter(c => !commentsToDelete.includes(c.id));
-            await saveData(appData);
-
-            // If deleting from book detail modal, re-render its comments
-            if (bookDetailModal.style.display === 'flex' && currentBookId) {
-                renderCommentsSection(currentBookId);
-            }
-            // If deleting from all comments modal, re-render it
-            if (allCommentsModal.style.display === 'flex') {
-                displayAllComments();
-            }
-            updateParticipationDisplay();
-        }
-
-        /**
-         * Adds a new discussion topic to a book.
-         */
-        async function addDiscussionTopic() {
-            const newTopicText = newTopicInput.value.trim();
-            if (!newTopicText) {
-                showConfirmation('Por favor, digite o novo tópico.');
-                return;
-            }
-
-            const book = appData.books.find(b => b.id === currentBookId);
-            if (book) {
-                if (!book.discussionTopics) {
-                    book.discussionTopics = [];
-                }
-                book.discussionTopics.push(newTopicText);
-                await saveData(appData);
-                displayDiscussionTopics(currentBookId); // Re-render topics in its own modal
-                renderDiscussionTopicsSection(currentBookId); // Also update in book detail modal
-                newTopicInput.value = '';
+    <!-- Scripts -->
+    <!-- Configuração -->
+    <script src="src/js/config.js"></script>
+    <!-- Utilitários -->
+    <script src="src/js/utils/helpers.js"></script>
+    <!-- Serviços -->
+    <script src="src/js/services/api.js"></script>
+    <!-- Módulos -->
+    <script src="src/js/modules/auth.js"></script>
+    <script src="src/js/modules/books.js"></script>
+    <script src="src/js/modules/comments.js"></script>
+    <script src="src/js/modules/ui.js"></script>
+    <script src="src/js/modules/app.js"></script>
+    
+    <!-- Inicialização da Aplicação -->
+    <script>
+        // Função global para fechar modais (usada pelo onclick inline)
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = 'none';
             }
         }
 
-        /**
-         * Removes a discussion topic from a book.
-         * @param {string} bookId The ID of the book.
-         * @param {number} topicIndex The index of the topic to remove.
-         */
-        async function removeDiscussionTopic(bookId, topicIndex) {
-            const book = appData.books.find(b => b.id === bookId);
-            if (book && book.discussionTopics) {
-                book.discussionTopics.splice(topicIndex, 1);
-                await saveData(appData);
-                displayDiscussionTopics(bookId); // Re-render topics in its own modal
-                renderDiscussionTopicsSection(currentBookId); // Also update in book detail modal
-            }
-        }
-
-        /**
-         * Deletes a user and all their associated comments.
-         * @param {string} userId The ID of the user to delete.
-         */
-        async function deleteUser(userId) {
-            // Remove user from the users array
-            appData.users = appData.users.filter(u => u.id !== userId);
-
-            // Remove all comments made by this user
-            appData.comments = appData.comments.filter(c => c.userId !== userId);
-
-            await saveData(appData);
-
-            // Update all relevant displays
-            updateParticipationDisplay(); // Updates both overall and student-specific counts
-            if (allCommentsModal.style.display === 'flex') {
-                displayAllComments();
-            }
-            if (bookDetailModal.style.display === 'flex' && currentBookId) {
-                renderCommentsSection(currentBookId);
-            }
-            displayManageStudents(); // Re-render the student management list
-            if (currentUser && currentUser.id === userId) {
-                handleLogout(); // Log out the current user if they just deleted themselves
-            }
-        }
-
-
-        // --- Event Listeners ---
-
-        loginBtn.addEventListener('click', handleLogin);
-        logoutBtn.addEventListener('click', handleLogout);
-        roleSelect.addEventListener('change', toggleAdminPasswordField); // New listener for role change
-
-        addBookBtn.addEventListener('click', () => {
-            bookModalTitle.textContent = 'Adicionar Novo Livro';
-            bookForm.reset();
-            bookForm.onsubmit = (event) => saveBook(event, null);
-            showModal(addEditBookModal);
+        // Inicializa aplicação quando DOM estiver pronto
+        document.addEventListener('DOMContentLoaded', async () => {
+            const app = new AppController();
+            await app.init();
         });
-
-        manageBooksBtn.addEventListener('click', () => {
-            showConfirmation('Use a lista de livros para adicionar, editar ou excluir livros.');
-        });
-
-        manageStudentsBtn.addEventListener('click', displayManageStudents); // Novo Event Listener
-
-        addTopicBtn.addEventListener('click', addDiscussionTopic);
-        viewAllCommentsBtn.addEventListener('click', displayAllComments);
-
-        // --- Initialization ---
-
-        /**
-         * Initializes the application.
-         */
-        async function init() {
-            // Initial check for placeholder API key or bin ID
-            if (JSONBIN_API_KEY === 'YOUR_JSONBIN_API_KEY' || JSONBIN_BIN_ID === 'YOUR_JSONBIN_BIN_ID') {
-                console.error('ERRO: Por favor, substitua YOUR_JSONBIN_API_KEY e YOUR_JSONBIN_BIN_ID com suas credenciais reais do JSONBin.io no início do script.');
-                showConfirmation('Erro de Configuração Inicial: Por favor, substitua YOUR_JSONBIN_API_KEY e YOUR_JSONBIN_BIN_ID no código e recarregue a página.');
-                return; // Stop initialization if credentials are not set
-            }
-
-            appData = await fetchData();
-            const storedUser = localStorage.getItem('currentUser');
-            if (storedUser) {
-                currentUser = JSON.parse(storedUser);
-                // Validate if the user still exists in the fetched data
-                const userExists = appData.users.some(u => u.id === currentUser.id);
-                if (!userExists) {
-                    currentUser = null; // Stored user no longer valid
-                    localStorage.removeItem('currentUser');
-                }
-            }
-            renderApp();
-            toggleAdminPasswordField(); // Set initial visibility of password field
-        }
-
-        // Run initialization when the DOM is fully loaded
-        document.addEventListener('DOMContentLoaded', init);
     </script>
 </body>
 </html>
