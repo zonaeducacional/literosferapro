@@ -6,12 +6,14 @@
  */
 
 const AppConfig = {
-  // JSONBin API Configuration
-  // Substitua pelas suas credenciais reais do JSONBin.io
-  JSONBIN: {
-    API_KEY: '$2a$10$IpQx6P1TYM.APoaVOe8YTebLap8hnOPm5uuq5XhwiLS3YqgMP.g8e',
-    BIN_ID: '6835db578561e97a501c324b',
-    BASE_URL: 'https://api.jsonbin.io/v3/b'
+  // Firebase Configuration
+  FIREBASE: {
+    apiKey: "AIzaSyAvaVqvoJ09JGZk-QeyCPIlcceAuSJtq1E",
+    authDomain: "literosferapro.firebaseapp.com",
+    projectId: "literosferapro",
+    storageBucket: "literosferapro.firebasestorage.app",
+    messagingSenderId: "495300045043",
+    appId: "1:495300045043:web:7696042930b764e7e06f86"
   },
 
   // Admin password (em produção, usar autenticação real)
@@ -19,7 +21,7 @@ const AppConfig = {
 
   // Application settings
   APP_NAME: 'Literosfera',
-  VERSION: '2.0.0',
+  VERSION: '3.0.0-Firebase',
   
   // UI Settings
   DEFAULT_BOOK_COVER: 'https://placehold.co/100x150/E0F2F7/000?text=Capa+Indisponível',
@@ -30,9 +32,6 @@ const AppConfig = {
     APP_DATA: 'literosfera_app_data'
   }
 };
-
-// Constrói a URL completa do JSONBin
-AppConfig.JSONBIN.URL = `${AppConfig.JSONBIN.BASE_URL}/${AppConfig.JSONBIN.BIN_ID}`;
 
 // Export para uso em módulos ES6 (se necessário)
 if (typeof module !== 'undefined' && module.exports) {

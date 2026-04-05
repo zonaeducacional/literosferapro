@@ -22,10 +22,8 @@ class AppController {
   async init() {
     try {
       // Inicializa serviços
-      this.apiService = new JsonBinService(
-        AppConfig.JSONBIN.API_KEY,
-        AppConfig.JSONBIN.BIN_ID
-      );
+      this.apiService = new FirebaseService();
+      await this.apiService.init(AppConfig.FIREBASE);
 
       this.authManager = new AuthManager(AppConfig.STORAGE_KEYS.CURRENT_USER);
       this.uiManager = new UIManager();
